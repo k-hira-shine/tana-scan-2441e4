@@ -1,0 +1,16 @@
+{
+  "name": "棚スキャン (sedori-0base)",
+  "short_name": "棚スキャン",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#1a237e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

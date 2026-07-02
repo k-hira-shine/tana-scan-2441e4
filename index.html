@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1a237e">
+<title>棚スキャン</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>📚 棚スキャン</h1>
+  <button id="settingsBtn" aria-label="設定">⚙️</button>
+</header>
+
+<main>
+  <label class="field">
+    <span>店舗名（今日のセッション名になります）</span>
+    <input id="storeInput" type="text" placeholder="例: 町田中央通り店" autocomplete="off">
+  </label>
+
+  <label id="shootBtn" class="shoot">
+    📷 棚を撮影する
+    <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+  </label>
+
+  <div id="status" class="status">待機中</div>
+
+  <section class="queue">
+    <h2>送信キュー <span id="queueCount">0</span></h2>
+    <ul id="queueList"></ul>
+  </section>
+
+  <section class="sent">
+    <h2>本日送信済み <span id="sentCount">0</span>枚</h2>
+  </section>
+</main>
+
+<dialog id="settingsDialog">
+  <h2>設定（初回のみ）</h2>
+  <label class="field">
+    <span>受け口URL（GASの /exec URL）</span>
+    <input id="endpointInput" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+  </label>
+  <label class="field">
+    <span>共有トークン（GASのSHARED_TOKENと同じ値）</span>
+    <input id="tokenInput" type="text">
+  </label>
+  <div class="dialogBtns">
+    <button id="testSend">送信テスト</button>
+    <button id="saveSettings">保存</button>
+    <button id="closeSettings">閉じる</button>
+  </div>
+  <p id="testResult" class="testResult"></p>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
