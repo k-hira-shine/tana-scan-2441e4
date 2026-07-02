@@ -83,7 +83,7 @@ $('testSend').onclick = async () => {
   if (r.ok && !r.opaque) {
     $('testResult').textContent = '✅ 疎通OK（応答も読めています）';
   } else if (r.ok && r.opaque) {
-    $('testResult').textContent = '⚠️ 到達はしますが応答が読めません（CORS）。この状態では写真送信が完了扱いにならないため、GASのデプロイ設定（アクセス: 全員）を見直してください';
+    $('testResult').textContent = '⚠️ 到達はしますが応答が読めません（CORS）。この状態では写真送信が完了扱いになりません。GASのデプロイ設定「アクセス: 全員」を確認し、正しくても直らない場合は環境の制約なので開発側に相談を（中継サーバー対応が必要）';
   } else {
     $('testResult').textContent = '❌ 失敗: ' + (r.error || 'URL・電波を確認してください');
   }
